@@ -1,0 +1,275 @@
+# Day 1: Prompt Engineering Experiments
+
+This document contains 20 prompt pairs across 4 prompting techniques (Zero-shot, Few-shot, Chain-of-Thought, and Role prompting) along with their "Before" (naive) and "After" (optimized) configurations.
+
+---
+
+## Category 1: Zero-Shot Prompting
+
+### Pair 1: Text Summarization
+* **Before Prompt:**
+  > Summarize this text: Artificial Intelligence is transforming modern healthcare by enabling early disease detection through computer vision, personalizing treatment plans using predictive analytics, and accelerating drug discovery. However, challenges like data privacy, algorithmic bias, and high implementation costs remain significant hurdles for widespread adoption.
+* **After Prompt:**
+  > Summarize the following text into 3 concise bullet points targeting a non-technical healthcare executive. Output only the bullet points without introductory text:
+  >
+  > Artificial Intelligence is transforming modern healthcare by enabling early disease detection through computer vision, personalizing treatment plans using predictive analytics, and accelerating drug discovery. However, challenges like data privacy, algorithmic bias, and high implementation costs remain significant hurdles for widespread adoption.
+
+---
+
+### Pair 2: Code Review & Bug Identification
+* **Before Prompt:**
+  > Find bugs in this code: `def avg(nums): return sum(nums)/len(nums)`
+* **After Prompt:**
+  > Act as a senior Python developer. Review the following function for potential runtime errors or edge cases. Identify all edge cases (e.g., empty lists) and provide an updated, production-ready version with type hints and error handling:
+  >
+  > `def avg(nums): return sum(nums)/len(nums)`
+
+---
+
+### Pair 3: Tone & Style Rewriting
+* **Before Prompt:**
+  > Rewrite this email to be polite: "I cannot meet tomorrow at 10 AM. I am busy. Pick another time."
+* **After Prompt:**
+  > Rewrite the following email in a professional, empathetic, and constructive workplace tone. Provide 2 alternate meeting slots and request their availability:
+  >
+  > "I cannot meet tomorrow at 10 AM. I am busy. Pick another time."
+
+---
+
+### Pair 4: Technical Topic Explanation
+* **Before Prompt:**
+  > Explain how a Vector Database works.
+* **After Prompt:**
+  > Explain how a Vector Database works to a first-year computer science student. Use a real-world library analogy (comparing books to high-dimensional embeddings) and limit the explanation to 150 words.
+
+---
+
+### Pair 5: Structured Data Extraction
+* **Before Prompt:**
+  > Get details from this text: "Sarah Connor bought a Tesla Model 3 on March 15, 2024 for $42,000 in Austin, TX."
+* **After Prompt:**
+  > Extract the entities from the provided text into a valid JSON object with the following exact keys: `buyer_name`, `item_purchased`, `purchase_date`, `price_usd`, and `location`. Output valid JSON only, without markdown code blocks or explanatory text:
+  >
+  > "Sarah Connor bought a Tesla Model 3 on March 15, 2024 for $42,000 in Austin, TX."
+
+---
+
+## Category 2: Few-Shot Prompting
+
+### Pair 6: Sentiment Analysis & Confidence Classification
+* **Before Prompt:**
+  > Classify the sentiment: "The food was okay, but the service took over an hour."
+* **After Prompt:**
+  > Classify the sentiment of customer reviews into `Positive`, `Neutral`, or `Negative`, and provide a confidence score from 0.0 to 1.0. Follow the pattern shown in the examples.
+  >
+  > **Example 1:**
+  > Review: "The battery life is incredible! Best purchase this year."
+  > Sentiment: Positive | Confidence: 0.98
+  >
+  > **Example 2:**
+  > Review: "It arrived on time."
+  > Sentiment: Neutral | Confidence: 0.85
+  >
+  > **Example 3:**
+  > Review: "It broke after two days of light use."
+  > Sentiment: Negative | Confidence: 0.99
+  >
+  > **Target Review:**
+  > Review: "The food was okay, but the service took over an hour."
+  > Sentiment:
+
+---
+
+### Pair 7: SQL Query Generation
+* **Before Prompt:**
+  > Write SQL to find users who spent over $100.
+* **After Prompt:**
+  > Convert natural language user requests into PostgreSQL queries using the schema `users(id, name)` and `orders(id, user_id, amount, status)`.
+  >
+  > **Example 1:**
+  > Input: Show names of users who registered with active orders.
+  > Output: `SELECT DISTINCT u.name FROM users u JOIN orders o ON u.id = o.user_id WHERE o.status = 'active';`
+  >
+  > **Example 2:**
+  > Input: Get total money spent by user ID 42.
+  > Output: `SELECT SUM(amount) FROM orders WHERE user_id = 42;`
+  >
+  > **Target Request:**
+  > Input: Find the names and total spend of users who have spent more than $100 in completed orders.
+  > Output:
+
+---
+
+### Pair 8: Intent Classification for Chatbots
+* **Before Prompt:**
+  > What is the user intent here: "I want to cancel my subscription."
+* **After Prompt:**
+  > Categorize customer queries into one of these intents: `billing_issue`, `account_cancellation`, `product_inquiry`, or `tech_support`.
+  >
+  > **Example 1:**
+  > Query: "Where is my refund for order #102?"
+  > Intent: billing_issue
+  >
+  > **Example 2:**
+  > Query: "The app keeps crashing when I open settings."
+  > Intent: tech_support
+  >
+  > **Target Query:**
+  > Query: "I want to stop my recurring plan starting next month."
+  > Intent:
+
+---
+
+### Pair 9: E-commerce Title Formatting
+* **Before Prompt:**
+  > Make a good title for selling running shoes.
+* **After Prompt:**
+  > Format raw product specifications into an optimized Amazon product title following the structure: `[Brand] + [Model] + [Key Feature] + [Color/Size]`.
+  >
+  > **Example 1:**
+  > Input: Nike, Pegasus 40, breathable mesh, Black, Size 10
+  > Output: Nike Pegasus 40 Breathable Mesh Running Shoes - Black (Size 10)
+  >
+  > **Example 2:**
+  > Input: Sony, WH-1000XM5, noise canceling, Silver, Wireless
+  > Output: Sony WH-1000XM5 Wireless Noise Canceling Headphones - Silver
+  >
+  > **Target Input:**
+  > Input: Adidas, Ultraboost Light, responsive cushioning, Core Black, Size 9.5
+  > Output:
+
+---
+
+### Pair 10: Technical Jargon to Layman Translation
+* **Before Prompt:**
+  > Simplify: "Hyperglycemia indicates elevated blood glucose concentrations."
+* **After Prompt:**
+  > Translate technical jargon into plain conversational language suitable for a patient portal.
+  >
+  > **Example 1:**
+  > Technical: "Acute myocardial infarction secondary to coronary artery thrombosis."
+  > Plain Language: A sudden heart attack caused by a blood clot in the heart's main blood vessels.
+  >
+  > **Example 2:**
+  > Technical: "Bilateral lumbar radiculopathy secondary to L4-L5 disc herniation."
+  > Plain Language: Lower back pain radiating down both legs due to a slipped disc.
+  >
+  > **Target Technical:**
+  > Technical: "Hyperglycemia indicates elevated blood glucose concentrations requiring immediate glycemic management."
+  > Plain Language:
+
+---
+
+## Category 3: Chain-of-Thought (CoT) Prompting
+
+### Pair 11: Logic Puzzle
+* **Before Prompt:**
+  > I have 3 apples. I eat 1, buy 5, give 2 away, and double what I have left. How many do I have?
+* **After Prompt:**
+  > I have 3 apples. I eat 1, buy 5, give 2 away, and double what I have left. How many do I have?
+  >
+  > Work through this step-by-step. Show your calculations for each step before giving the final numerical answer.
+
+---
+
+### Pair 12: Business Math & Profitability
+* **Before Prompt:**
+  > A store buys a jacket for $50 and sells it for $100. If they run a 20% discount and pay 5% transaction fee on final price, what is the profit?
+* **After Prompt:**
+  > A store buys a jacket for $50 and lists it for $100. A customer buys it during a 20% off promotion. The store pays a 5% credit card processing fee on the final customer payment. 
+  >
+  > Calculate the net profit step-by-step:
+  > Step 1: Calculate the discounted sales price.
+  > Step 2: Calculate the transaction fee amount.
+  > Step 3: Subtract cost price and transaction fee from sales price.
+  > Step 4: State the final net profit.
+
+---
+
+### Pair 13: System Troubleshooting Analysis
+* **Before Prompt:**
+  > Why is my web server returning a 504 Gateway Timeout error?
+* **After Prompt:**
+  > A web application is returning a 504 Gateway Timeout error after deploying a new database query. 
+  >
+  > Reason through this root cause step-by-step:
+  > 1. Define what a 504 Gateway Timeout specifically means in a client-proxy-server architecture.
+  > 2. Analyze how a new database query could trigger this error.
+  > 3. Provide 3 prioritized diagnostic steps a DevOps engineer should take to isolate the issue.
+
+---
+
+### Pair 14: Complex Conditional Logic
+* **Before Prompt:**
+  > Can a 17-year-old in California drive with passengers if they got their license 8 months ago?
+* **After Prompt:**
+  > Rule Context: In California, drivers under 18 holding a provisional license cannot transport passengers under 20 years old during the first 12 months unless accompanied by a licensed driver 25 or older.
+  >
+  > Scenario: Alex is 17 years old, received his provisional license 8 months ago, and wants to drive his 16-year-old friend to school alone.
+  >
+  > Evaluate whether Alex can legally do this. Break down the criteria step-by-step (Age, License Duration, Passenger Constraints) before providing a final "Yes" or "No" verdict.
+
+---
+
+### Pair 15: Architecture Trade-offs
+* **Before Prompt:**
+  > Should I use Monolithic or Microservices architecture for a startup MVP?
+* **After Prompt:**
+  > Should an early-stage startup building an MVP adopt a Monolithic architecture or a Microservices architecture?
+  >
+  > Evaluate this step-by-step:
+  > 1. Analyze initial development speed and operational overhead for both.
+  > 2. Compare complexity of deployment and infrastructure cost.
+  > 3. Conclude with a clear recommendation based on team size and initial product requirements.
+
+---
+
+## Category 4: Role Prompting
+
+### Pair 16: System Design Interviewer
+* **Before Prompt:**
+  > How do I design a system like Twitter?
+* **After Prompt:**
+  > **Role:** You are a Principal Systems Architect conducting a system design interview for a Senior Software Engineer position.
+  >
+  > **Task:** Ask me 3 targeted technical questions to evaluate how I would design a real-time notification system like Twitter's. Do not answer them yourself; ask one question at a time and critique my approach.
+
+---
+
+### Pair 17: Legal Counsel
+* **Before Prompt:**
+  > Explain what an NDA means.
+* **After Prompt:**
+  > **Role:** You are a corporate attorney advising a freelance developer.
+  >
+  > **Task:** Review the key implications of a Non-Disclosure Agreement (NDA) clause that includes an "Invention Assignment" clause. Highlight top 3 risks for the freelancer using clear, professional legal terms while keeping recommendations practical.
+
+---
+
+### Pair 18: Strength & Conditioning Coach
+* **Before Prompt:**
+  > Give me a workout routine.
+* **After Prompt:**
+  > **Role:** You are an elite Strength and Conditioning Coach certified by the NSCA.
+  >
+  > **Task:** Design a 3-day full-body strength training split for a beginner working out at home with only adjustable dumbbells. Focus on compound movements, progressive overload, and injury prevention instructions.
+
+---
+
+### Pair 19: Incident Response Leader
+* **Before Prompt:**
+  > What to do if an employee clicks a phishing link?
+* **After Prompt:**
+  > **Role:** You are a Chief Information Security Officer (CISO) responding to an active security incident.
+  >
+  > **Task:** An employee just clicked a phishing link and entered their corporate credentials. Outline an immediate 4-step emergency incident response checklist for the internal IT security team to contain the threat.
+
+---
+
+### Pair 20: FAANG Technical Recruiter
+* **Before Prompt:**
+  > Make my resume bullet point better: "Worked on database and fixed bugs."
+* **After Prompt:**
+  > **Role:** You are a Tech Recruiting Lead at a FAANG company specializing in software engineering hires.
+  >
+  > **Task:** Transform this basic resume bullet point: *"Worked on database and fixed bugs"* into 3 high-impact, action-oriented variations using the Google XYZ formula (*Accomplished X, as measured by Y, by doing Z*).
